@@ -3,13 +3,11 @@
   publish = "dist"
   functions = "netlify/functions"
 
-[functions]
-  node_bundler = "esbuild"
-
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
-  status = 200
+[dev]
+  command = "pnpm run dev:web"
+  targetPort = 5178
+  port = 8888
+  autoLaunch = false
 
 [[redirects]]
   from = "/*"
