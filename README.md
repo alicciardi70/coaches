@@ -13,15 +13,15 @@ A Netlify-ready marketplace MVP for matching Connecticut hockey players and guar
 
 ## Local setup
 
-1. Create a PostgreSQL database named `coaches` (a Netlify DB/Neon database works well).
-2. Copy `.env.example` to `.env` and set `DATABASE_URL`.
-3. Run `npm install`.
-4. Run `npm run db:migrate` and `npm run db:seed`.
-5. Run `npm run dev` for the full Netlify environment, or `npm run dev:web` for the UI demo.
+1. Run `pnpm install`.
+2. Link the project with `pnpm exec netlify link`.
+3. Run `pnpm exec netlify database init --yes` if the linked site does not have a database.
+4. Run `pnpm run db:migrate` to apply schema and seed migrations locally.
+5. Run `pnpm run dev` for the full Netlify environment, or `pnpm run dev:web` for the UI demo.
 
 ## Netlify setup
 
-Add `DATABASE_URL` as a Netlify environment variable. The build command and redirects are defined in `netlify.toml`. Apply the migration and seed once against the production database before using live API routes.
+The project uses Netlify Database via `@netlify/database`; Netlify supplies the correct branch-specific connection string. SQL migrations live under `netlify/database/migrations/` and are automatically applied during deploy. The build command and redirects are defined in `netlify.toml`.
 
 ## API routes
 
@@ -31,4 +31,4 @@ Add `DATABASE_URL` as a Netlify environment variable. The build command and redi
 - `POST /api/requests`
 - `POST /api/offers`
 
-Authentication is the next production milestone. The demo seed uses fixed UUIDs only to make local testing predictable.
+Authentication is the next production milestone. The demo seed uses fixed UUIDs only to make testing predictable.

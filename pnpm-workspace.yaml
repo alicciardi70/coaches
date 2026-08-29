@@ -4,6 +4,8 @@ allowBuilds:
   sharp: set this to true or false
   unix-dgram: set this to true or false
 dangerouslyAllowAllBuilds: true
+minimumReleaseAgeExclude:
+  - netlify-cli@27.4.1
 onlyBuiltDependencies:
   - esbuild
   - netlify-cli
